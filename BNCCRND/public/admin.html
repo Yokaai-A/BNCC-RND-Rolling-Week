@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Feedback Management</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <button class="nav-button" onclick="toggleMenu()">
+    <div class="nav-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <div class="popup-overlay" onclick="closeMenu(event)">
+    <div class="popup-menu" onclick="event.stopPropagation()">
+      <h2>Navigation Menu</h2>
+      <div class="menu-items">
+        <a href="MainPage.html" class="menu-item">
+          <div class="menu-item-content">
+            <span class="menu-icon">📝</span>
+            <span>Feedback Form</span>
+          </div>
+          <span class="menu-arrow">→</span>
+        </a>
+        <a href="admin.html" class="menu-item">
+          <div class="menu-item-content">
+            <span class="menu-icon">👨‍💼</span>
+            <span>Admin Dashboard</span>
+          </div>
+          <span class="menu-arrow">→</span>
+        </a>
+      </div>
+      <button class="close-btn" onclick="toggleMenu()">Close Menu</button>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>Admin Dashboard</h1>
+      <p class="subtitle">Manage and Review Feedback</p>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+          <h3 id="totalFeedback">0</h3>
+          <p>Total Feedback</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+          <h3 id="openFeedback">0</h3>
+          <p>Open</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔍</div>
+        <div class="stat-info">
+          <h3 id="reviewFeedback">0</h3>
+          <p>In Review</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <h3 id="resolvedFeedback">0</h3>
+          <p>Resolved</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Feedback List</h2>
+        <div class="filter-container">
+          <select id="filterStatus" onchange="filterByStatus(this.value)">
+            <option value="all">All Status</option>
+            <option value="open">Open</option>
+            <option value="in-review">In Review</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Event</th>
+              <th>Division</th>
+              <th>Rating</th>
+              <th>Comment</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="feedbackTable">
+            <tr>
+              <td colspan="8" class="loading">Loading feedback...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

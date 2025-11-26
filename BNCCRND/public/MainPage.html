@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Form</title>
+  <link rel="stylesheet" href="MainPage.css" />
+</head>
+<body>
+
+  <button class="nav-button" onclick="toggleMenu()">
+    <div class="nav-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <div class="popup-overlay" onclick="closeMenu(event)">
+    <div class="popup-menu" onclick="event.stopPropagation()">
+      <h2>Navigation Menu</h2>
+      <div class="menu-items">
+        <a href="MainPage.html" class="menu-item">
+          <div class="menu-item-content">
+            <span class="menu-icon">📝</span>
+            <span>Feedback Form</span>
+          </div>
+          <span class="menu-arrow">→</span>
+        </a>
+        <a href="admin.html" class="menu-item">
+          <div class="menu-item-content">
+            <span class="menu-icon">👨‍💼</span>
+            <span>Admin Dashboard</span>
+          </div>
+          <span class="menu-arrow">→</span>
+        </a>
+      </div>
+      <button class="close-btn" onclick="toggleMenu()">Close Menu</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Submit Your Feedback</h1>
+      <p class="subtitle">Help us improve by sharing your experience</p>
+    </div>
+
+    <form id="feedbackForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your.email@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label>Event Name</label>
+        <input type="text" name="eventName" placeholder="Name of the event" required />
+      </div>
+
+      <div class="form-group">
+        <label>Division</label>
+        <select name="division">
+          <option value="LnT">LnT</option>
+          <option value="EEO">EEO</option>
+          <option value="PR">PR</option>
+          <option value="HRD">HRD</option>
+          <option value="RnD">RnD</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Rating</label>
+        <div class="rating-container">
+          <div class="rating-option">
+            <input type="radio" id="rating1" name="rating" value="1" required />
+            <label for="rating1">
+              <span class="rating-emoji">😞</span>
+              <span class="rating-text">Poor</span>
+            </label>
+          </div>
+          <div class="rating-option">
+            <input type="radio" id="rating2" name="rating" value="2" />
+            <label for="rating2">
+              <span class="rating-emoji">😕</span>
+              <span class="rating-text">Fair</span>
+            </label>
+          </div>
+          <div class="rating-option">
+            <input type="radio" id="rating3" name="rating" value="3" />
+            <label for="rating3">
+              <span class="rating-emoji">😐</span>
+              <span class="rating-text">Good</span>
+            </label>
+          </div>
+          <div class="rating-option">
+            <input type="radio" id="rating4" name="rating" value="4" />
+            <label for="rating4">
+              <span class="rating-emoji">😊</span>
+              <span class="rating-text">Great</span>
+            </label>
+          </div>
+          <div class="rating-option">
+            <input type="radio" id="rating5" name="rating" value="5" />
+            <label for="rating5">
+              <span class="rating-emoji">😍</span>
+              <span class="rating-text">Excellent</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Comment</label>
+        <textarea name="comment" rows="4" placeholder="Share your thoughts..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Suggestion</label>
+        <textarea name="suggestion" rows="4" placeholder="Any suggestions for improvement?"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <span>Send Feedback</span>
+      </button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
